@@ -1,0 +1,6 @@
+# 发布时排除 Python 字节码与缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
