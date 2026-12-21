@@ -47,7 +47,7 @@ Mitigation: Rules live in references/rules.yaml and are maintained weekly via po
 
 ## Skill Version(s):
 
-1.2.0
+1.2.1
 
 ## Ethical Considerations:
 

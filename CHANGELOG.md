@@ -2,6 +2,10 @@
 
 All notable changes to this skill will be documented in this file.
 
+## [1.2.1] - 2026-12-21
+
+- 发布元数据修复：恢复 ClawHub 展示名 `AI味检测（中文·离线）`，功能与规则无变更。
+
 ## [1.2.0] - 2026-12-15  第二轮轮询（rules.yaml 0.2.0 → 0.3.0，基于未发布的 1.1.0 之上）
 
 - **新增 5 条句式规则**：

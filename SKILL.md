@@ -1,7 +1,7 @@
 ---
 name: ai-slop-check
 description: 中文内容 AI 味离线检测。扫文案里的 AI 味特征（伪精确数字、黑话词、空转抒情、虚空否定、高频过渡词、聊天残留、结论提示冒号、密集并列、句尾意义拔高、分号断句、陪伴式短句、年终总结八股等），标出可疑处供人工过一眼。规则进 yaml 不进代码，可自我更新。参考 humanizer（Wikipedia Signs of AI writing）但补上中文互联网特有特征。发布前必跑，宁缺毋滥，避免误伤真人作者文风。
-version: 1.2.0
+version: 1.2.1
 metadata:
   short-description: 中文内容 AI 味离线检测
 ---
