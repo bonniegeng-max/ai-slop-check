@@ -24,7 +24,7 @@ China (Xiaohongshu / WeChat Official Account / Douyin platforms)
 
 Risk: Over-flagging legitimate human writing (human authors also use em-dashes and "not X but Y").
 
-Mitigation: P1-level patterns carry thresholds (e.g. em-dash ×2, buzzwords ×2, preset negation ×3) so a single occurrence does not trigger; P2 items are advisory only.
+Mitigation: P1-level patterns carry thresholds (e.g. buzzwords ×2, preset negation ×3, companion-style short phrases ×2) so a single occurrence does not trigger; P2 items are advisory only. The em-dash rule was downgraded to P2 with a ×3 threshold in v1.2.0 because newer models already use fewer em dashes than humans (per Wikipedia "Signs of AI writing" reclassification and Artificial Analysis / Graphite measurements), and the signal now misfires on humans.
 
 Risk: The rule list is never complete, and AI patterns evolve over time.
 
@@ -47,7 +47,7 @@ Mitigation: Rules live in references/rules.yaml and are maintained weekly via po
 
 ## Skill Version(s):
 
-1.0.0
+1.2.0
 
 ## Ethical Considerations:
 

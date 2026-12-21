@@ -138,6 +138,26 @@ def check_structural(text: str, rules: dict) -> list[dict]:
                     "suggest": s.get("suggest", ""),
                     "level": s.get("level", "P2"),
                 })
+        elif sid == "uniform-sentences":
+            # 正文句子数 ≥8 且句长变异系数 <0.25 时提示（GPT 爱把整句卡在 25-45 字）
+            body_text = "".join(paras)
+            sentences = [s0.strip() for s0 in re.split(r"[。！？?!]", body_text) if s0.strip()]
+            if len(sentences) >= 8:
+                lens = [len(re.sub(r"\s", "", s0)) for s0 in sentences]
+                mean = sum(lens) / len(lens)
+                if mean > 0:
+                    std = (sum((l - mean) ** 2 for l in lens) / len(lens)) ** 0.5
+                    cv = std / mean
+                    if cv < 0.25:
+                        hits.append({
+                            "kind": "结构",
+                            "id": sid,
+                            "matched": f"句长变异系数 {cv:.2f}（句子数 {len(sentences)}，<0.25，句长过于均匀）",
+                            "count": 1,
+                            "why": s.get("why", ""),
+                            "suggest": s.get("suggest", ""),
+                            "level": s.get("level", "P2"),
+                        })
     return hits
 
 
