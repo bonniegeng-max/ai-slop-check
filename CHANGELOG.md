@@ -2,6 +2,22 @@
 
 All notable changes to this skill will be documented in this file.
 
+## [1.3.0] - 2026-12-21  第三轮轮询（rules.yaml 0.3.0 → 0.4.0，基于已发布的 1.2.0；已并入 1.2.1 的发布元数据修复）
+
+- **新增 5 条句式规则**：
+  - Markdown 粘贴残留 `markdown-residue`（P1，阈值 1）：单星包中文（\*斜体\*）/全角井号——维基百科 Signs of AI writing 2026-12 版清单把 leftover Markdown 列为新近 AI 文本最常见迹象之一（VoiceMoat 12 月博文转述）
+  - 粗体当装饰 `bold-decoration`（P2，阈值 4）：`**加粗**` 散落正文——维基 formatting signs「bold scattered through prose」
+  - 端水句式 `duanshui-formula`（P2，阈值 2）：「既要A也要B」「各有利弊，关键看场景」「取决于你的具体需求」——WaytoAGI《我终于搞懂了什么叫AI味》11 类清单第 10 条「标准答案感」（2026-12）
+  - 动宾三连 `verb-object-triple`（P2，阈值 2）：「提升产品品质，优化服务体验，加强客户关系管理」——WaytoAGI 2026-12 提示词教程「假大空」型；humanizer-cn（xxjwxc/humanizer_cn）F 组「四字词排比」印证
+  - 超长前置定语 `front-loaded-modifier`（P2，阈值 2）：中心名词前 18+ 字无标点定语链——WaytoAGI 520 万字语料实验：300 篇 AI 文章 179 篇命中；X @grisetio 12 月帖（名词堆叠，模型侧可压 23-54%）交叉印证
+- **新增 3 条结构规则**（check_prose.py 同步实现）：
+  - 零直引语 `quote-absence`（P2，正文 ≥600 字且「」『』“”零出现）——im-not-ai 语料对照：人类 8.7 处/千词 vs AI 0（bestgeneralaiagents 2026-12 humanizer 横评引述，维基 human-signs 节同列）
+  - 全篇无长句 `long-sentence-absence`（P2，句子数 ≥12 且最长句 ≤40 字）——im-not-ai：100+ 字符长句人类密度是 AI 的 11 倍
+  - 标点枯竭 `punct-monotony`（P2，正文 ≥800 字且标点种类 ≤4）——维基 2026-12 版记录的 em-dash 压制副作用：新模型连其他丰富标点也回避，逗号句号密度反超人类
+- **版本同步**：SKILL.md / skill-card.md 1.2.0 → 1.3.0；rules.yaml 0.3.0 → 0.4.0
+- **自测**：AI 味稿命中本轮 8 条新规则全部 + 旧规则大部分（回归）；真人稿零误杀
+- **背景**：NeurIPS 2026 主赛道 177 篇投稿因 AI 写作痕迹过重被直接拒（12-07 开幕式公布）——AI 味检测已成学术与内容平台刚需；本轮另见维基把「同义词轮换」也归入历史指标（同义词轮换 = 旧模型重复惩罚机制的产物）
+
 ## [1.2.1] - 2026-12-21
 
 - 发布元数据修复：恢复 ClawHub 展示名 `AI味检测（中文·离线）`，功能与规则无变更。

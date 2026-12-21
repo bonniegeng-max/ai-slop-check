@@ -1,6 +1,6 @@
 ## Description:
 
-ai-slop-check is an offline AI-writing detector for Chinese content. It scans text for tell-tale AI patterns (em-dash overuse, fake-precision numbers, buzzwords, empty lyricism, preset negation, high-frequency transition words, etc.) and flags suspicious spots for human review. Rules live in a YAML file rather than code, so the detector self-improves as new AI patterns are discovered. It references humanizer (Wikipedia "Signs of AI writing") but adds Chinese-internet-specific patterns the English word list cannot cover.
+ai-slop-check is an offline AI-writing detector for Chinese content. It scans text for tell-tale AI patterns (em-dash overuse, fake-precision numbers, buzzwords, empty lyricism, preset negation, high-frequency transition words, chat residue, Markdown paste leftovers, fence-sitting formulas, verb-object triple parallelism, front-loaded modifiers, zero direct quotes, punctuation monotony, etc.) and flags suspicious spots for human review. Rules live in a YAML file rather than code, so the detector self-improves as new AI patterns are discovered. It references humanizer (Wikipedia "Signs of AI writing") but adds Chinese-internet-specific patterns the English word list cannot cover.
 
 This skill is ready for commercial/non-commercial use.
 
@@ -47,7 +47,7 @@ Mitigation: Rules live in references/rules.yaml and are maintained weekly via po
 
 ## Skill Version(s):
 
-1.2.1
+1.3.0
 
 ## Ethical Considerations:
 
